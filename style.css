@@ -886,75 +886,138 @@ footer {
 .reveal-d2 { transition-delay: 0.2s; }
 .reveal-d3 { transition-delay: 0.3s; }
 
-/* RESPONSIVE */
+/* ─── RESPONSIVE ─── */
+
+/* Планшет широкий: 1100px */
 @media (max-width: 1100px) {
   .hero {
     grid-template-columns: 1fr;
     row-gap: 40px;
     text-align: center;
-    padding: 120px 20px 60px;
+    padding: 120px 32px 60px;
+    min-height: auto;
   }
-
-  .hero-content {
-    justify-self: center;
-  }
-
-  .hero p,
-  .hero h1 {
-    max-width: 100%;
-  }
-
-  .hero-buttons {
-    justify-content: center;
-  }
-
+  .hero-content { justify-self: center; }
+  .hero p, .hero h1 { max-width: 100%; }
+  .hero-buttons { justify-content: center; }
   .hero-image {
     justify-self: center;
-    max-width: 420px;
-    min-height: 320px;
+    max-width: 400px;
+    min-height: 300px;
   }
 }
 
+/* Планшет: 900px */
+@media (max-width: 900px) {
+  .stats { gap: 32px 48px; }
+  .why-grid { gap: 20px; }
+  .reviews-grid { gap: 16px; }
+}
+
+/* Мобильный: 768px */
 @media (max-width: 768px) {
-  nav { padding: 16px 20px; }
+  nav { padding: 14px 20px; }
   nav ul { display: none; }
+  .logo { font-size: 1.25rem; }
 
   .hero {
-    padding: 110px 20px 60px;
-    column-gap: 40px;
+    padding: 96px 20px 48px;
+    min-height: auto;
   }
-
-  .hero h1 { font-size: 2.5rem; }
-
-  .hero-image {
-    max-width: 340px;
-    min-height: 260px;
-  }
+  .hero h1 { font-size: 2.2rem; line-height: 1.18; }
+  .hero p { font-size: 1rem; }
+  .hero-image { max-width: 300px; min-height: 220px; }
+  .btn-secondary { display: none; }
 
   .stats {
-    gap: 30px;
-    padding: 40px 20px;
+    gap: 20px 36px;
+    padding: 36px 20px;
   }
+  .stat-num { font-size: 2.1rem; }
 
-  section { padding: 60px 20px; }
+  section { padding: 56px 20px; }
+  .section-sub { margin-bottom: 36px; font-size: 0.95rem; }
 
+  .products-grid { gap: 16px; }
+  .product-info { padding: 16px; }
+  .product-info h3 { font-size: 1.05rem; }
   .product-price {
     flex-direction: column;
     align-items: flex-start;
+    gap: 10px;
   }
-
-  .btn-secondary { display: none; }
+  .btn-cart { width: 100%; text-align: center; }
 
   .steps-grid {
     grid-template-columns: 1fr;
-    max-width: 320px;
+    max-width: 100%;
+    gap: 36px;
   }
-
   .steps-grid::before { display: none; }
 
-  .gift-banner { padding: 60px 20px; }
+  .gift-banner { padding: 56px 20px; }
+  .gift-banner p { font-size: 0.95rem; }
 
-  .float-cta { bottom: 20px; right: 20px; }
+  .why-grid { gap: 16px; }
+  .why-card { padding: 28px 20px; }
 
+  .reviews-grid { grid-template-columns: 1fr; }
+
+  footer {
+    height: auto;
+    padding: 14px 20px;
+    gap: 8px 16px;
+    font-size: 0.78rem;
+  }
+  .footer-sep { display: none; }
+
+  .float-cta { bottom: 20px; right: 16px; }
   .marquee-strip { display: none; }
+}
+
+/* Маленький телефон: 480px */
+@media (max-width: 480px) {
+  .logo { font-size: 1.1rem; }
+
+  .hero { padding: 84px 16px 40px; }
+  .hero h1 { font-size: 1.85rem; }
+  .hero p { font-size: 0.95rem; margin-bottom: 24px; }
+  .hero-badge { font-size: 0.7rem; padding: 5px 14px; }
+  .hero-image { max-width: 240px; min-height: 180px; }
+  .btn-primary { padding: 14px 28px; font-size: 0.92rem; }
+
+  .stats { padding: 28px 16px; gap: 16px 28px; }
+  .stat-num { font-size: 1.8rem; }
+  .stat-label { font-size: 0.78rem; }
+
+  section { padding: 44px 16px; }
+  .section-title { font-size: 1.6rem; }
+  .section-sub { font-size: 0.9rem; margin-bottom: 28px; }
+
+  .product-img { height: 150px; margin: 10px; }
+  .product-info { padding: 14px; }
+  .product-info p { min-height: auto; }
+  .price { font-size: 1.15rem; }
+  .old-price { font-size: 0.82rem; }
+  .btn-cart { font-size: 0.82rem; padding: 9px 16px; }
+
+  .step-num { width: 64px; height: 64px; font-size: 1.5rem; }
+  .step h3 { font-size: 1rem; }
+
+  .why-card { padding: 24px 16px; }
+  .why-icon { width: 60px; height: 60px; }
+  .why-icon img { width: 48px; height: 48px; }
+  .why-card h3 { font-size: 1rem; }
+
+  .gift-banner { padding: 44px 16px; }
+  .quality-icon, .gift-icon { width: 60px; height: 60px; }
+
+  .order-form input,
+  .order-form select { padding: 14px 16px; font-size: 0.95rem; }
+  .btn-order { padding: 15px; font-size: 1rem; }
+
+  footer { flex-direction: column; text-align: center; gap: 4px; padding: 12px 16px; }
+
+  .float-cta-btn { width: 50px; height: 50px; }
+  .float-cta-btn svg { width: 22px; height: 22px; }
 }
